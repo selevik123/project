@@ -1,0 +1,19 @@
+---
+- hosts: web
+  become: true
+  tasks:
+    - name: Установить nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Установить PHP
+      apt:
+        name: php-fpm
+        state: present
+    - name: Включить и запустить nginx
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
